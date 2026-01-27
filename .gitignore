@@ -1,0 +1,53 @@
+# Project-specific folders
+Data/
+Experiments/
+Data/**
+Experiments/**
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+*.dll
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE & editor
+.vscode/
+.idea/
+
+# OS & misc
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment & secrets
+.env
+.env.*
+.python-version
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+*.bak
+test/
+.DS_Store
+CLAUDE.md

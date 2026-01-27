@@ -1,0 +1,17 @@
+# Dockerfile.drawio
+FROM node:20-slim
+
+WORKDIR /app
+
+# Install the draw.io MCP server globally
+RUN npm install -g drawio-mcp-server
+
+# Create a non-root user
+RUN useradd -m mcpuser
+USER mcpuser
+
+# Expose the port for the Browser Extension (Mandatory)
+EXPOSE 3333
+
+# Keep container running
+CMD ["sleep", "infinity"]
