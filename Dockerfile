@@ -8,10 +8,10 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
 
 # Install MCP packages
-# 1. Atlassian (Jira/Confluence)
-# 2. GitHub (mcp-server-github)
-# 3. Tavily (mcp-tavily)
-RUN pip install --no-cache-dir mcp-atlassian mcp-github mcp-tavily
+# 1. Atlassian (Jira/Confluence) - Python package
+# 2. Tavily (mcp-tavily) - Python package
+# Note: GitHub's official MCP server is Go-based and requires a separate Docker image
+RUN pip install --no-cache-dir mcp-atlassian mcp-tavily
 
 # Create a non-root user
 RUN useradd -m mcpuser

@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  # Service 1: Jira/Confluence
+  # Service 1: Jira/Confluence (Python-based)
   jira-mcp:
     build: .
     container_name: mcp-jira
@@ -11,23 +11,22 @@ services:
     tty: true
     restart: unless-stopped
 
-  # Service 2: GitHub
+  # Service 2: GitHub (Official Go-based server)
   github-mcp:
-    build: .
+    image: ghcr.io/github/github-mcp-server:latest
     container_name: mcp-github
     environment:
-      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GITHUB_PERSONAL_ACCESS_TOKEN=${GITHUB_TOKEN}
     stdin_open: true
     tty: true
     restart: unless-stopped
 
-  # Service 3: Tavily
+  # Service 3: Tavily (Python-based)
   tavily-mcp:
     build: .
     container_name: mcp-tavily
     environment:
       - TAVILY_API_KEY=${TAVILY_API_KEY}
-    # REMOVED the 'command' line here so it defaults to sleep infinity
     stdin_open: true
     tty: true
     restart: unless-stopped

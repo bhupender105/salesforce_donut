@@ -50,4 +50,6 @@ wheels/
 *.bak
 test/
 .DS_Store
-CLAUDE.md
+CLAUDE.md\
+Sample BRD/
+project_plan/

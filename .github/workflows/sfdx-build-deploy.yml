@@ -1,0 +1,96 @@
+name: Salesforce Build and Deploy
+
+on:
+  pull_request:
+    branches:
+      - UAT
+  push:
+    branches:
+      - UAT
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build and Validate on UAT Sandbox
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Salesforce CLI
+        run: |
+          npm install --global @salesforce/cli --legacy-peer-deps
+          sf --version
+
+      - name: Authenticate to UAT Sandbox
+        run: |
+          echo "${{ secrets.UAT_SANDBOX_SFDX_AUTH_URL }}" > ./auth_file.txt
+          sf org login sfdx-url --sfdx-url-file=./auth_file.txt --alias uat-sandbox --no-prompt
+          rm ./auth_file.txt
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run ESLint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Validate Code Deployment
+        run: sf project validate deploy start --metadata-dir force-app --target-org uat-sandbox --async
+
+      - name: Check Validation Status
+        run: |
+          sf project deploy start --metadata-dir force-app --target-org uat-sandbox --dry-run --wait 30
+
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy to UAT Sandbox
+    if: github.ref == 'refs/heads/UAT' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Salesforce CLI
+        run: |
+          npm install --global @salesforce/cli --legacy-peer-deps
+          sf --version
+
+      - name: Install Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Salesforce CLI
+        run: |
+          npm install --global @salesforce/cli --legacy-peer-deps
+          sf --version
+
+      - name: Authenticate to UAT Sandbox
+        run: |
+          echo "${{ secrets.UAT_SANDBOX_SFDX_AUTH_URL }}" > ./auth_file.txt
+          sf org login sfdx-url --sfdx-url-file=./auth_file.txt --alias uat-sandbox --no-prompt
+          rm ./auth_file.txt
+
+      - name: Deploy Code and Metadata to UAT
+        run: sf project deploy start --metadata-dir force-app --target-org uat-sandbox --wait 60
+
+      - name: Run Tests
+        run: sf apex run test --target-org uat-sandbox --wait 60
+        continue-on-error: true
+
+      - name: Deployment Success Notification
+        if: success()
+        run: echo "✅ Successfully deployed to UAT sandbox!"
+
+      - name: Deployment Failure Notification
+        if: failure()
+        run: echo "❌ Deployment to UAT sandbox failed!"
+        continue-on-error: true

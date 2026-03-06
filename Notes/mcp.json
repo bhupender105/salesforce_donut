@@ -1,0 +1,27 @@
+{
+  "inputs": [],
+  "servers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "atlassian-remote": {
+      "url": "https://mcp.atlassian.com/v1/sse"
+    },
+    "tavily-docker": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "mcp-tavily",
+        "python",
+        "-m",
+        "mcp_server_tavily"
+      ]
+    },
+    "mermaid-mcp": {
+      "url": "https://mcp.mermaidchart.com/mcp",
+      "type": "http"
+    },
+  }
+
+}
